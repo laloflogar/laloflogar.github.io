@@ -171,7 +171,7 @@
                         <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-200">Victor Eduardo Flores García</span>
                     </h1>
                     <p class="text-xl text-slate-300 mb-10 leading-relaxed font-light max-w-2xl mx-auto" data-i18n="hero.intro">
-                        Aquí encontrarás mi perfil profesional y algunos de mis proyectos de investigación sobre tipo de cambio, política monetaria, inflación y distribución del ingreso, con sus documentos y presentaciones para descargar.
+                        Aquí encontrarás mi perfil profesional y algunos de mis proyectos de investigación sobre tipo de cambio, política monetaria, inflación y distribución del ingreso, con presentaciones para descargar.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="#portafolio" class="inline-flex justify-center items-center px-8 py-3.5 bg-brand-primary hover:bg-blue-600 text-white font-medium rounded-md shadow-lg shadow-blue-900/30 transition-all duration-300 transform hover:-translate-y-0.5" data-i18n="hero.portfolio">
@@ -337,11 +337,11 @@
                                 Contribución al debate sobre la subestimación del ingreso
                             </h4>
                             <p class="text-slate-300 text-sm leading-relaxed mb-6" data-i18n="income.desc">
-                                Artículo en dictamen, en coautoría con Fernando Ferrer, Maxime Destinobles y Martín Puchet. Documentamos las discrepancias entre la ENIGH y las cuentas nacionales al medir el ingreso de los hogares y proponemos formas de conciliarlas.
+                                Trabajo en coautoría con Fernando Ferrer, Maxime Destinobles y Martín Puchet. Documentamos las discrepancias entre la ENIGH y las cuentas nacionales al medir el ingreso de los hogares y proponemos formas de conciliarlas.
                             </p>
-                            <a href="./Contribucion_al_debate.pdf" download class="inline-flex items-center text-sm font-semibold text-white bg-white/10 group-hover:bg-white/20 px-4 py-2 rounded-lg transition-colors after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-4 focus-visible:after:ring-inset focus-visible:after:ring-blue-400">
-                                <span data-i18n="income.cta">Descargar documento</span> <i class="ph ph-download-simple ml-2"></i>
-                            </a>
+                            <span class="inline-flex items-center text-sm font-semibold text-blue-200 bg-blue-500/20 border border-blue-400/30 px-4 py-2 rounded-lg">
+                                <i class="ph ph-hourglass-medium mr-2"></i> <span data-i18n="income.status">Artículo en dictamen</span>
+                            </span>
                         </div>
                     </div>
 
@@ -405,14 +405,23 @@
                             <textarea id="mensaje" name="mensaje" rows="4" class="form-input resize-none" required placeholder="¿En qué puedo ayudarte?" data-i18n-attr="placeholder:form.messagePh"></textarea>
                         </div>
 
+                        <!-- Campo trampa contra spam: las personas no lo ven -->
+                        <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off">
+
                         <button type="submit" id="submitBtn" class="w-full bg-brand-primary text-white font-medium py-3.5 rounded-lg shadow-lg hover:bg-blue-600 transition-colors flex justify-center items-center gap-2">
-                            <span data-i18n="form.send">Enviar mensaje</span>
-                            <i class="ph ph-paper-plane-right"></i>
+                            <span id="submitLabel" data-i18n="form.send">Enviar mensaje</span>
+                            <i id="submitIcon" class="ph ph-paper-plane-right"></i>
                         </button>
                         
                         <!-- Mensaje de éxito oculto por defecto -->
-                        <div id="successMsg" class="hidden mt-4 p-4 bg-green-500/10 border border-green-500/20 rounded-lg text-green-400 text-sm text-center" data-i18n="form.success">
+                        <div id="successMsg" role="status" class="hidden mt-4 p-4 bg-green-500/10 border border-green-500/20 rounded-lg text-green-400 text-sm text-center" data-i18n="form.success">
                             ¡Gracias por tu mensaje! Me pondré en contacto contigo pronto.
+                        </div>
+
+                        <!-- Mensaje de error oculto por defecto -->
+                        <div id="errorMsg" role="alert" class="hidden mt-4 p-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-300 text-sm text-center">
+                            <span data-i18n="form.error">No se pudo enviar tu mensaje. Escríbeme directamente a</span>
+                            <a href="mailto:laloflogar3@gmail.com" class="underline">laloflogar3@gmail.com</a>
                         </div>
                     </form>
                 </div>
@@ -423,11 +432,8 @@
                 <p>&copy; 2026 Víctor Eduardo Flores García.</p>
                 <div class="flex gap-4">
                     <!-- Enlaces Sociales -->
-                    <a href="https://www.linkedin.com/in/ve-flogar/" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-primary hover:text-white transition-colors">
+                    <a href="https://www.linkedin.com/in/ve-flogar/" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-primary hover:text-white transition-colors" aria-label="LinkedIn">
                         <i class="ph ph-linkedin-logo text-xl"></i>
-                    </a>
-                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-primary hover:text-white transition-colors">
-                        <i class="ph ph-twitter-logo text-xl"></i>
                     </a>
                 </div>
             </div>
@@ -498,7 +504,7 @@
             'nav.contact': 'Contact',
             'nav.menu': 'Open menu',
             'hero.badge': 'Profile and portfolio',
-            'hero.intro': 'Here you will find my professional profile and some of my research projects on exchange rates, monetary policy, inflation and income distribution, with papers and presentations available to download.',
+            'hero.intro': 'Here you will find my professional profile and some of my research projects on exchange rates, monetary policy, inflation and income distribution, with presentations available to download.',
             'hero.portfolio': 'View portfolio',
             'hero.contact': 'Get in touch',
             'about.label': 'About me',
@@ -531,8 +537,8 @@
             'reto.dialog': 'Presentation given to members of Mexico’s Ministry of Finance and Public Credit (SHCP) on the work carried out for the Banxico Challenge (Reto Banxico) 2026. Authors: Ferrer Figueroa Fernando Daniel, Flores García Victor Eduardo, Gutiérrez Martínez Maria Fernanda, Guzman Badojoza Derek Daniel, Pérez Piña Evelyn Shaiel.',
             'reto.pdf': 'Download presentation (in Spanish)',
             'income.title': 'Contribution to the Debate on Income Underestimation',
-            'income.desc': 'Article under review, co-authored with Fernando Ferrer, Maxime Destinobles and Martín Puchet. We document the discrepancies between Mexico’s household survey (ENIGH) and national accounts in measuring household income, and propose ways to reconcile them.',
-            'income.cta': 'Download paper (in Spanish)',
+            'income.desc': 'Joint work with Fernando Ferrer, Maxime Destinobles and Martín Puchet. We document the discrepancies between Mexico’s household survey (ENIGH) and national accounts in measuring household income, and propose ways to reconcile them.',
+            'income.status': 'Article under review',
             'dialog.close': 'Close',
             'contact.title': 'Contact me',
             'contact.intro': 'If you have any questions or are interested in my work, feel free to write to me.',
@@ -547,7 +553,8 @@
             'form.messagePh': 'How can I help you?',
             'form.send': 'Send message',
             'form.sending': 'Sending...',
-            'form.success': 'Thank you for your message! I will get back to you soon.'
+            'form.success': 'Thank you for your message! I will get back to you soon.',
+            'form.error': 'Your message could not be sent. Please write to me directly at'
         };
         const ES = { 'page.title': document.title, 'form.sending': 'Enviando...' };
 
@@ -637,39 +644,48 @@
 
         revealElements.forEach(el => revealObserver.observe(el));
 
-        // 4. Manejo del Formulario sin usar alertas (Mejor UI/UX)
+        // 4. Formulario de contacto: FormSubmit (formsubmit.co) reenvía cada mensaje a mi correo.
+        //    El primer envío desde el sitio pide activar el servicio con un enlace que llega a ese correo.
+        const FORM_ENDPOINT = 'https://formsubmit.co/ajax/laloflogar3@gmail.com';
         const form = document.getElementById('contactForm');
         const submitBtn = document.getElementById('submitBtn');
+        const submitLabel = document.getElementById('submitLabel');
+        const submitIcon = document.getElementById('submitIcon');
         const successMsg = document.getElementById('successMsg');
+        const errorMsg = document.getElementById('errorMsg');
 
-        form.addEventListener('submit', (e) => {
+        function setSending(sending) {
+            submitBtn.disabled = sending;
+            submitBtn.classList.toggle('opacity-75', sending);
+            submitLabel.textContent = t(sending ? 'form.sending' : 'form.send');
+            submitIcon.className = sending ? 'ph ph-spinner animate-spin' : 'ph ph-paper-plane-right';
+        }
+
+        form.addEventListener('submit', async (e) => {
             e.preventDefault(); // Evita que la página recargue
-            
-            // Cambiar estado del botón
-            const originalContent = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<i class="ph ph-spinner animate-spin text-xl"></i> ' + t('form.sending');
-            submitBtn.disabled = true;
-            submitBtn.classList.add('opacity-75');
+            successMsg.classList.add('hidden');
+            errorMsg.classList.add('hidden');
+            setSending(true);
 
-            // Simular petición al servidor (tiempo de espera)
-            setTimeout(() => {
-                // Restaurar botón
-                submitBtn.innerHTML = originalContent;
-                submitBtn.disabled = false;
-                submitBtn.classList.remove('opacity-75');
-                
-                // Mostrar mensaje de éxito
-                successMsg.classList.remove('hidden');
-                
-                // Limpiar formulario
+            try {
+                const response = await fetch(FORM_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        ...Object.fromEntries(new FormData(form)),
+                        _subject: 'Nuevo mensaje desde mi sitio web',
+                        _template: 'table'
+                    })
+                });
+                const result = await response.json();
+                if (!response.ok || String(result.success) !== 'true') throw new Error(result.message);
                 form.reset();
-
-                // Ocultar mensaje después de 5 segundos
-                setTimeout(() => {
-                    successMsg.classList.add('hidden');
-                }, 5000);
-
-            }, 1500); // 1.5 segundos de simulación
+                successMsg.classList.remove('hidden');
+            } catch {
+                // Se conserva lo escrito para que la persona no pierda su mensaje
+                errorMsg.classList.remove('hidden');
+            }
+            setSending(false);
         });
 
         // 5. Ventanas de descarga de los proyectos
