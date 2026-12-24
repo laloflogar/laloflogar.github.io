@@ -74,6 +74,28 @@
             color: #94a3b8;
         }
 
+        /* Barra superior de vidrio: oscura sobre el inicio y el contacto, clara sobre lo demás */
+        #navbar {
+            background: rgba(255, 255, 255, 0.72);
+            border-color: rgba(148, 163, 184, 0.25);
+            -webkit-backdrop-filter: blur(14px) saturate(160%);
+            backdrop-filter: blur(14px) saturate(160%);
+            transition: background-color 0.4s ease, border-color 0.4s ease;
+        }
+        #navbar.on-dark {
+            background: rgba(15, 23, 42, 0.22);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        #navbar.on-dark .nav-item {
+            color: #e2e8f0;
+        }
+        #navbar.on-dark .nav-item:hover {
+            color: #93c5fd;
+        }
+        #navbar.on-dark #lang-toggle {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
         /* Ventanas de descarga de los proyectos */
         .project-dialog {
             width: min(32rem, calc(100vw - 2rem));
@@ -103,36 +125,36 @@
 </head>
 <body class="antialiased selection:bg-brand-primary selection:text-white">
 
-    <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100 transition-all duration-300" id="navbar">
+    <header class="fixed w-full top-0 z-50 border-b on-dark" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
                 <!-- Logo -->
                 <a href="#inicio" class="flex items-center space-x-3 group">
                 <!-- Tu logo con el tamaño controlado por clases de Tailwind -->
                     <img src="./logo.jpg" alt="Logo de Víctor Eduardo Flores García" class="h-8 w-auto object-contain">
-                    <span class="font-bold text-gray-900 text-lg tracking-tight">Victor Flores</span>
+                    <span class="nav-item font-bold text-gray-900 text-lg tracking-tight transition-colors">Victor Flores</span>
                 </a>
                 
                 <!-- Navegación Desktop -->
                 <nav class="hidden md:flex space-x-5 lg:space-x-8 items-center ml-auto">
-                    <a href="#inicio" class="text-gray-600 hover:text-brand-primary font-medium transition-colors" data-i18n="nav.home">Inicio</a>
-                    <a href="#sobre-mi" class="text-gray-600 hover:text-brand-primary font-medium transition-colors" data-i18n="nav.about">Sobre mí</a>
-                    <a href="#cv" class="text-gray-600 hover:text-brand-primary font-medium transition-colors">CV</a>
-                    <a href="#portafolio" class="text-gray-600 hover:text-brand-primary font-medium transition-colors" data-i18n="nav.portfolio">Portafolio</a>
+                    <a href="#inicio" class="nav-item text-gray-700 hover:text-brand-primary font-medium transition-colors" data-i18n="nav.home">Inicio</a>
+                    <a href="#sobre-mi" class="nav-item text-gray-700 hover:text-brand-primary font-medium transition-colors" data-i18n="nav.about">Sobre mí</a>
+                    <a href="#cv" class="nav-item text-gray-700 hover:text-brand-primary font-medium transition-colors">CV</a>
+                    <a href="#portafolio" class="nav-item text-gray-700 hover:text-brand-primary font-medium transition-colors" data-i18n="nav.portfolio">Portafolio</a>
                     <a href="#contacto" class="px-5 py-2.5 bg-brand-primary text-white font-medium rounded-md hover:bg-blue-900 transition-colors shadow-md hover:shadow-lg" data-i18n="nav.contact">
                         Contacto
                     </a>
                 </nav>
 
                 <!-- Cambio de idioma (visible en computadora y celular) -->
-                <button id="lang-toggle" type="button" aria-label="Switch to English" class="ml-auto md:ml-5 inline-flex items-center gap-2 px-3 py-2 rounded-md border border-slate-300 text-sm font-semibold text-slate-700 hover:border-brand-primary hover:text-brand-primary transition-colors">
+                <button id="lang-toggle" type="button" aria-label="Switch to English" class="nav-item ml-auto md:ml-5 inline-flex items-center gap-2 px-3 py-2 rounded-md border border-slate-300 text-sm font-semibold text-slate-700 hover:border-brand-primary hover:text-brand-primary transition-colors">
                     <i class="ph ph-translate text-lg"></i>
                     <span id="lang-toggle-label">English</span>
                 </button>
 
                 <!-- Botón Menú Móvil -->
                 <div class="md:hidden flex items-center ml-2">
-                    <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" data-i18n-attr="aria-label:nav.menu" class="text-gray-600 hover:text-brand-primary focus:outline-none p-2">
+                    <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" data-i18n-attr="aria-label:nav.menu" class="nav-item text-gray-700 hover:text-brand-primary focus:outline-none p-2">
                         <i class="ph ph-list text-3xl"></i>
                     </button>
                 </div>
@@ -151,19 +173,19 @@
         </div>
     </header>
 
-    <main class="pt-20">
-        <section id="inicio" class="relative min-h-[max(600px,90vh)] py-16 flex items-center justify-center overflow-hidden">
+    <main>
+        <section id="inicio" class="relative min-h-[max(640px,100svh)] pt-32 pb-24 flex items-center justify-center overflow-hidden">
             <!-- Imagen de fondo -->
             <div class="absolute inset-0 z-0">
                 <img src="./fondo.JPG"  alt="Economía" class="w-full h-full object-cover scale-105 transform">
                 <!-- Capa oscura degradada para asegurar lectura -->
-                <div class="absolute inset-0 bg-gradient-to-b from-slate-900/90 via-slate-900/80 to-slate-900"></div>
+                <div class="absolute inset-0 bg-gradient-to-b from-slate-900/80 via-slate-900/65 to-slate-900"></div>
                 <!-- Divisas flotantes: se dibujan en el script "Divisas animadas" -->
                 <canvas id="currency-canvas" class="absolute inset-0 w-full h-full" aria-hidden="true"></canvas>
             </div>
 
             <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center">
-                <div id="hero-text" class="max-w-4xl mx-auto reveal">
+                <div id="hero-text" class="max-w-6xl mx-auto reveal">
                     <span class="inline-block py-1 px-3 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-300 text-sm font-semibold tracking-wider mb-6 uppercase" data-i18n="hero.badge">
                         Perfil y portafolio
                     </span>
@@ -614,17 +636,17 @@
             });
         });
 
-        // 2. Efecto en la barra de navegación al hacer scroll
+        // 2. La barra de navegación es oscura sobre el inicio y el contacto, y clara en las demás secciones
         const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 20) {
-                navbar.classList.add('shadow-md', 'bg-white/95');
-                navbar.classList.remove('bg-white/90');
-            } else {
-                navbar.classList.remove('shadow-md', 'bg-white/95');
-                navbar.classList.add('bg-white/90');
-            }
-        });
+        const heroSection = document.getElementById('inicio');
+        const contactSection = document.getElementById('contacto');
+        function updateNavbar() {
+            const edge = navbar.offsetHeight;
+            navbar.classList.toggle('on-dark', heroSection.getBoundingClientRect().bottom > edge || contactSection.getBoundingClientRect().top < edge / 2);
+        }
+        window.addEventListener('scroll', updateNavbar, { passive: true });
+        window.addEventListener('resize', updateNavbar);
+        updateNavbar();
 
         // 3. Animaciones al aparecer en pantalla (Intersection Observer)
         const revealElements = document.querySelectorAll('.reveal');
@@ -705,12 +727,13 @@
             const heroText = document.getElementById('hero-text');
             const canvas = document.getElementById('currency-canvas');
             const ctx = canvas.getContext('2d');
-            const SYMBOLS = ['$', '€', '£', '¥', '₩', '₹', '₽', '₺', '₫', '₱', '₪', '₦', '฿', '₴', '₡', '₲', '₵', '₸', 'R$', 'CHF', 'kr', 'zł', 'Kč', 'Ft', 'S/'];
-            const COLORS = ['147, 197, 253', '96, 165, 250', '226, 232, 240', '252, 211, 77'];
+            const SYMBOLS = ['$', '€', '£', '¥', '₩', '₹'];
+            // Tonos de azul a blanco, para que se integren con la foto
+            const COLORS = ['59, 130, 246', '96, 165, 250', '147, 197, 253', '191, 219, 254', '241, 245, 249'];
             const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const FADE = 1.5; // segundos que tarda una divisa en aparecer o desaparecer
 
-            let width = 0, height = 0, textBox = null;
+            let width = 0, height = 0, textBoxes = [];
             let coins = [], waves = [], deck = [];
             let frame = null, last = 0;
 
@@ -722,20 +745,32 @@
                 return deck.pop();
             }
 
+            // De varios lugares al azar elige el más despejado, para que no se encimen
+            function freeSpot() {
+                let best = null;
+                for (let i = 0; i < 12; i++) {
+                    const x = rand(0, width), y = rand(0, height);
+                    const gap = Math.min(...coins.map(c => Math.hypot(c.x - x, c.y - y)), Infinity);
+                    if (!best || gap > best.gap) best = { x, y, gap };
+                }
+                return best;
+            }
+
             function newCoin(started) {
                 const depth = Math.random(); // 0 = lejos (pequeña y tenue), 1 = cerca
                 const angle = rand(0, Math.PI * 2);
-                const speed = calm ? 0 : 10 + depth * 22;
-                const life = rand(12, 26);
+                const speed = calm ? 0 : 8 + depth * 14;
+                const life = rand(16, 32);
+                const spot = freeSpot();
                 return {
                     symbol: nextSymbol(),
                     color: COLORS[Math.floor(Math.random() * COLORS.length)],
-                    x: rand(0, width), y: rand(0, height),
+                    x: spot.x, y: spot.y,
                     driftX: Math.cos(angle) * speed, driftY: Math.sin(angle) * speed,
                     kickX: 0, kickY: 0,
-                    size: (18 + depth * 40) * (width < 640 ? 0.75 : 1),
-                    alpha: 0.25 + depth * 0.4,
-                    tilt: rand(-0.35, 0.35), spin: 0,
+                    size: (64 + depth * 86) * (width < 640 ? 0.6 : 1),
+                    alpha: 0.2 + depth * 0.22,
+                    tilt: rand(-0.25, 0.25), spin: 0,
                     phase: rand(0, Math.PI * 2),
                     glow: 0,
                     life, age: started ? rand(FADE, life - FADE) : 0
@@ -754,11 +789,14 @@
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
 
-                const text = heroText.getBoundingClientRect();
-                textBox = { left: text.left - box.left, right: text.right - box.left, top: text.top - box.top, bottom: text.bottom - box.top };
+                // Zonas ocupadas por la etiqueta, el nombre y la descripción
+                textBoxes = [...heroText.children].slice(0, 3).map(el => {
+                    const r = el.getBoundingClientRect();
+                    return { left: r.left - box.left, right: r.right - box.left, top: r.top - box.top, bottom: r.bottom - box.top };
+                });
 
                 coins.forEach(c => { c.x *= width / oldW; c.y *= height / oldH; });
-                const count = Math.max(24, Math.min(60, Math.round(width * height / 19000)));
+                const count = Math.max(9, Math.min(20, Math.round(width * height / 70000)));
                 while (coins.length < count) coins.push(newCoin(true));
                 coins.length = count;
             }
@@ -807,13 +845,19 @@
                 coins.forEach(c => {
                     const fade = Math.max(0, Math.min(1, c.age / FADE, (c.life - c.age) / FADE));
                     // Detrás del texto se atenúan para no estorbar la lectura
-                    const behindText = c.x > textBox.left && c.x < textBox.right && c.y > textBox.top && c.y < textBox.bottom;
-                    c.dim = (c.dim ?? 1) + ((behindText ? 0.3 : 1) - (c.dim ?? 1)) * 0.08;
+                    const m = c.size * 0.3;
+                    const behindText = textBoxes.some(b => c.x > b.left - m && c.x < b.right + m && c.y > b.top - m && c.y < b.bottom + m);
+                    c.dim = (c.dim ?? 1) + ((behindText ? 0.35 : 1) - (c.dim ?? 1)) * 0.08;
                     ctx.save();
                     ctx.translate(c.x, c.y);
                     ctx.rotate(c.tilt + (calm ? 0 : Math.sin(c.phase * 0.6) * 0.12));
                     ctx.font = `600 ${c.size * (1 + c.glow * 0.35)}px Inter, "Segoe UI", system-ui, sans-serif`;
-                    ctx.fillStyle = `rgba(${c.color}, ${Math.min(1, c.alpha + c.glow * 0.5) * fade * c.dim})`;
+                    // El símbolo se desvanece hacia abajo, como si se perdiera en la sombra del edificio
+                    const alpha = Math.min(1, c.alpha + c.glow * 0.45) * fade * c.dim;
+                    const paint = ctx.createLinearGradient(0, -c.size / 2, 0, c.size / 2);
+                    paint.addColorStop(0, `rgba(${c.color}, ${alpha})`);
+                    paint.addColorStop(1, `rgba(${c.color}, ${alpha * 0.35})`);
+                    ctx.fillStyle = paint;
                     ctx.fillText(c.symbol, 0, 0);
                     ctx.restore();
                 });
