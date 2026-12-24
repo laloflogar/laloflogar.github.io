@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Victor Flores | Portafolio </title>
+    <title>Victor Flores | Portafolio</title>
+    <meta name="description" content="Perfil profesional y proyectos de Victor Eduardo Flores García, economista de la UNAM: tipo de cambio, política monetaria, inflación y distribución del ingreso.">
     
     <!-- Carga de Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -72,6 +73,32 @@
         .form-input::placeholder {
             color: #94a3b8;
         }
+
+        /* Ventanas de descarga de los proyectos */
+        .project-dialog {
+            width: min(32rem, calc(100vw - 2rem));
+            max-height: calc(100vh - 2rem);
+            margin: auto;
+            padding: 0;
+            border: 0;
+            border-radius: 1rem;
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.5);
+        }
+        .project-dialog::backdrop {
+            background: rgba(15, 23, 42, 0.75);
+        }
+        .project-dialog[open] {
+            animation: dialog-in 0.25s ease-out;
+        }
+        @keyframes dialog-in {
+            from { opacity: 0; transform: translateY(12px); }
+        }
+        body:has(.project-dialog[open]) {
+            overflow: hidden;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .project-dialog[open] { animation: none; }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-brand-primary selection:text-white">
@@ -87,19 +114,25 @@
                 </a>
                 
                 <!-- Navegación Desktop -->
-                <nav class="hidden md:flex space-x-8 items-center">
-                    <a href="#inicio" class="text-gray-600 hover:text-brand-primary font-medium transition-colors">Inicio</a>
-                    <a href="#sobre-mi" class="text-gray-600 hover:text-brand-primary font-medium transition-colors">Sobre mí</a>
+                <nav class="hidden md:flex space-x-5 lg:space-x-8 items-center ml-auto">
+                    <a href="#inicio" class="text-gray-600 hover:text-brand-primary font-medium transition-colors" data-i18n="nav.home">Inicio</a>
+                    <a href="#sobre-mi" class="text-gray-600 hover:text-brand-primary font-medium transition-colors" data-i18n="nav.about">Sobre mí</a>
                     <a href="#cv" class="text-gray-600 hover:text-brand-primary font-medium transition-colors">CV</a>
-                    <a href="#portafolio" class="text-gray-600 hover:text-brand-primary font-medium transition-colors">Portafolio</a>
-                    <a href="#contacto" class="px-5 py-2.5 bg-brand-primary text-white font-medium rounded-md hover:bg-blue-900 transition-colors shadow-md hover:shadow-lg">
+                    <a href="#portafolio" class="text-gray-600 hover:text-brand-primary font-medium transition-colors" data-i18n="nav.portfolio">Portafolio</a>
+                    <a href="#contacto" class="px-5 py-2.5 bg-brand-primary text-white font-medium rounded-md hover:bg-blue-900 transition-colors shadow-md hover:shadow-lg" data-i18n="nav.contact">
                         Contacto
                     </a>
                 </nav>
 
+                <!-- Cambio de idioma (visible en computadora y celular) -->
+                <button id="lang-toggle" type="button" aria-label="Switch to English" class="ml-auto md:ml-5 inline-flex items-center gap-2 px-3 py-2 rounded-md border border-slate-300 text-sm font-semibold text-slate-700 hover:border-brand-primary hover:text-brand-primary transition-colors">
+                    <i class="ph ph-translate text-lg"></i>
+                    <span id="lang-toggle-label">English</span>
+                </button>
+
                 <!-- Botón Menú Móvil -->
-                <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-brand-primary focus:outline-none p-2">
+                <div class="md:hidden flex items-center ml-2">
+                    <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" data-i18n-attr="aria-label:nav.menu" class="text-gray-600 hover:text-brand-primary focus:outline-none p-2">
                         <i class="ph ph-list text-3xl"></i>
                     </button>
                 </div>
@@ -109,40 +142,42 @@
         <!-- Menú Móvil Desplegable -->
         <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
             <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
-                <a href="#inicio" class="block px-3 py-3 text-gray-700 font-medium hover:bg-gray-50 rounded-md">Inicio</a>
-                <a href="#sobre-mi" class="block px-3 py-3 text-gray-700 font-medium hover:bg-gray-50 rounded-md">Sobre mí</a>
+                <a href="#inicio" class="block px-3 py-3 text-gray-700 font-medium hover:bg-gray-50 rounded-md" data-i18n="nav.home">Inicio</a>
+                <a href="#sobre-mi" class="block px-3 py-3 text-gray-700 font-medium hover:bg-gray-50 rounded-md" data-i18n="nav.about">Sobre mí</a>
                 <a href="#cv" class="block px-3 py-3 text-gray-700 font-medium hover:bg-gray-50 rounded-md">CV</a>
-                <a href="#portafolio" class="block px-3 py-3 text-gray-700 font-medium hover:bg-gray-50 rounded-md">Portafolio</a>
-                <a href="#contacto" class="block px-3 py-3 text-brand-primary font-medium bg-blue-50 rounded-md mt-2">Contacto</a>
+                <a href="#portafolio" class="block px-3 py-3 text-gray-700 font-medium hover:bg-gray-50 rounded-md" data-i18n="nav.portfolio">Portafolio</a>
+                <a href="#contacto" class="block px-3 py-3 text-brand-primary font-medium bg-blue-50 rounded-md mt-2" data-i18n="nav.contact">Contacto</a>
             </div>
         </div>
     </header>
 
     <main class="pt-20">
-        <section id="inicio" class="relative h-[90vh] min-h-[600px] flex items-center justify-center overflow-hidden">
+        <section id="inicio" class="relative min-h-[max(600px,90vh)] py-16 flex items-center justify-center overflow-hidden">
             <!-- Imagen de fondo -->
             <div class="absolute inset-0 z-0">
                 <img src="./fondo.JPG"  alt="Economía" class="w-full h-full object-cover scale-105 transform">
                 <!-- Capa oscura degradada para asegurar lectura -->
                 <div class="absolute inset-0 bg-gradient-to-b from-slate-900/90 via-slate-900/80 to-slate-900"></div>
+                <!-- Divisas flotantes: se dibujan en el script "Divisas animadas" -->
+                <canvas id="currency-canvas" class="absolute inset-0 w-full h-full" aria-hidden="true"></canvas>
             </div>
 
             <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center">
-                <div class="max-w-4xl mx-auto reveal">
-                    <span class="inline-block py-1 px-3 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-300 text-sm font-semibold tracking-wider mb-6 uppercase">
+                <div id="hero-text" class="max-w-4xl mx-auto reveal">
+                    <span class="inline-block py-1 px-3 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-300 text-sm font-semibold tracking-wider mb-6 uppercase" data-i18n="hero.badge">
                         Perfil y portafolio
                     </span>
                     <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight leading-tight">
                         <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-200">Victor Eduardo Flores García</span>
                     </h1>
-                    <p class="text-xl text-slate-300 mb-10 leading-relaxed font-light max-w-2xl mx-auto">
-                        En este espacio encontrarás información sobre mi perfil, así como algunos de los proyectos más relevantes que he desarrollado a lo largo de mi trayectoria profesional, y recursos que podrían serte útiles en tareas de investigación económica.
+                    <p class="text-xl text-slate-300 mb-10 leading-relaxed font-light max-w-2xl mx-auto" data-i18n="hero.intro">
+                        Aquí encontrarás mi perfil profesional y algunos de mis proyectos de investigación sobre tipo de cambio, política monetaria, inflación y distribución del ingreso, con sus documentos y presentaciones para descargar.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                        <a href="#portafolio" class="inline-flex justify-center items-center px-8 py-3.5 bg-brand-primary hover:bg-blue-600 text-white font-medium rounded-md shadow-lg shadow-blue-900/30 transition-all duration-300 transform hover:-translate-y-0.5">
+                        <a href="#portafolio" class="inline-flex justify-center items-center px-8 py-3.5 bg-brand-primary hover:bg-blue-600 text-white font-medium rounded-md shadow-lg shadow-blue-900/30 transition-all duration-300 transform hover:-translate-y-0.5" data-i18n="hero.portfolio">
                             Ver Portafolio
                         </a>
-                        <a href="#contacto" class="inline-flex justify-center items-center px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white font-medium rounded-md border border-white/20 backdrop-blur-sm transition-all duration-300">
+                        <a href="#contacto" class="inline-flex justify-center items-center px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white font-medium rounded-md border border-white/20 backdrop-blur-sm transition-all duration-300" data-i18n="hero.contact">
                             Contactar
                         </a>
                     </div>
@@ -157,7 +192,7 @@
             </div>
         </section>
 
-        <section id="sobre-mi" class="py-24 bg-white relative">
+        <section id="sobre-mi" class="py-24 bg-white relative overflow-hidden">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                     
@@ -175,27 +210,27 @@
 
                     <!-- Texto del perfil -->
                     <div class="order-1 lg:order-2 reveal">
-                        <h2 class="text-brand-primary font-semibold tracking-wider uppercase text-sm mb-2">Sobre Mí</h2>
-                        <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6 leading-tight">
-                            Licenciatura en Economía (UNAM)
+                        <h2 class="text-brand-primary font-semibold tracking-wider uppercase text-sm mb-2" data-i18n="about.label">Sobre mí</h2>
+                        <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6 leading-tight" data-i18n="about.title">
+                            Economista de la UNAM
                         </h3>
                         <div class="space-y-4 text-slate-600 text-lg leading-relaxed mb-8">
-                            <p>
-                                Soy un economista recién egresado con interés en macroeconomía abierta, dinámica del tipo de cambio, política monetaria y análisis de información macrofinanciera. Actualmente realizo mi servicio social en el Banco de México y soy asistente de investigación en SECIHTI.
+                            <p data-i18n="about.p1">
+                                Soy el primer lugar de mi generación en la Licenciatura en Economía de la UNAM (promedio de 9.94/10) y realicé un semestre de intercambio en la Freie Universität Berlin. Actualmente hago mi servicio social en la Dirección General de Investigación Económica del Banco de México y soy asistente de investigación en la SECIHTI.
                             </p>
-                            <p>
-                                Cuento con experiencia relevante en investigación económica y manejo herramientas para la elaboración de modelos macroeconómicos, así como el análisis y visualización de información. 
+                            <p data-i18n="about.p2">
+                                Tengo dos años de experiencia en la recopilación, conciliación y gestión de datos económicos y financieros. Aplico modelos VECM, ARDL, SVAR y QPM a temas de política monetaria, dinámica del tipo de cambio y pronósticos de inflación, principalmente con R, Python y MATLAB.
                             </p>
                         </div>
                         
-                        <div class="grid grid-cols-2 gap-6 pt-6 border-t border-gray-100">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-gray-100">
                             <div>
-                                <h4 class="font-bold text-slate-900 text-3xl mb-1">Idiomas</h4>
-                                <p class="text-slate-500 text-sm">Español, inglés, alemán</p>
+                                <h4 class="font-bold text-slate-900 text-2xl mb-1" data-i18n="about.languages">Idiomas</h4>
+                                <p class="text-slate-500 text-sm" data-i18n="about.languagesText">Español (nativo), inglés (fluido), alemán (avanzado, cursos nivel B2) y francés (básico)</p>
                             </div>
                             <div>
-                                <h4 class="font-bold text-slate-900 text-3xl mb-1">Certificaciones</h4>
-                                <p class="text-slate-500 text-sm">Manejo de software para Econometría y análisis de datos</p>
+                                <h4 class="font-bold text-slate-900 text-2xl mb-1" data-i18n="about.certs">Certificaciones</h4>
+                                <p class="text-slate-500 text-sm" data-i18n="about.certsText">Política monetaria (FMI), modelos DSGE, VAR y SVAR, R, y Python con SQL</p>
                             </div>
                         </div>
                     </div>
@@ -206,29 +241,27 @@
         <section id="cv" class="py-20 bg-slate-50 border-y border-slate-200">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
                 <i class="ph-duotone ph-file-text text-5xl text-brand-primary mb-4 inline-block"></i>
-                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Currículum Vitae</h2>
-                <p class="text-lg text-slate-600 mb-10 max-w-2xl mx-auto">
-                    Consulta el detalle completo de mi trayectoria académica, experiencia laboral y habilidades técnicas. Mi perfil está disponible tanto en español como en inglés.
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4" data-i18n="cv.title">Currículum Vitae</h2>
+                <p class="text-lg text-slate-600 mb-10 max-w-2xl mx-auto" data-i18n="cv.intro">
+                    Descarga mi CV para conocer mi formación académica, experiencia y habilidades técnicas, o consulta las constancias de mis cursos y certificaciones.
                 </p>
                 
                 <div class="flex flex-col sm:flex-row justify-center gap-6">
-                    <!-- Botón CV Español -->
-                    <!-- NOTA: Reemplaza "#" con la ruta a tu PDF, ej: "./docs/CV_Victor_Flores_ES.pdf" -->
-                    <a href="./CV_ES.pdf" target="_blank" class="group flex items-center justify-center gap-3 bg-white border-2 border-slate-200 hover:border-brand-primary px-8 py-4 rounded-xl text-slate-700 hover:text-brand-primary transition-all duration-300 shadow-sm hover:shadow-md">
+                    <!-- Botón CV: descarga CV_ES.pdf o CV_EN.pdf según el idioma de la página -->
+                    <a href="./CV_ES.pdf" download data-i18n-attr="href:cv.file" class="group flex items-center justify-center gap-3 bg-white border-2 border-slate-200 hover:border-brand-primary px-8 py-4 rounded-xl text-slate-700 hover:text-brand-primary transition-all duration-300 shadow-sm hover:shadow-md">
                         <i class="ph ph-download-simple text-2xl"></i>
                         <div class="text-left">
-                            <span class="block font-bold">Descargar CV</span>
-                            <span class="block text-xs text-slate-500 group-hover:text-brand-primary/70">Versión en Español (PDF)</span>
+                            <span class="block font-bold" data-i18n="cv.download">Descargar CV</span>
+                            <span class="block text-xs text-slate-500 group-hover:text-brand-primary/70" data-i18n="cv.downloadNote">Versión en español (PDF)</span>
                         </div>
                     </a>
 
-                    <!-- Botón CV Inglés -->
-                    <!-- NOTA: Reemplaza "#" con la ruta a tu PDF, ej: "./docs/CV_Victor_Flores_EN.pdf" -->
-                    <a href="./CV_EN.pdf" target="_blank" class="group flex items-center justify-center gap-3 bg-white border-2 border-slate-200 hover:border-brand-primary px-8 py-4 rounded-xl text-slate-700 hover:text-brand-primary transition-all duration-300 shadow-sm hover:shadow-md">
-                        <i class="ph ph-download-simple text-2xl"></i>
+                    <!-- Botón Certificaciones -->
+                    <a href="./Certifications.pdf" download class="group flex items-center justify-center gap-3 bg-white border-2 border-slate-200 hover:border-brand-primary px-8 py-4 rounded-xl text-slate-700 hover:text-brand-primary transition-all duration-300 shadow-sm hover:shadow-md">
+                        <i class="ph ph-certificate text-2xl"></i>
                         <div class="text-left">
-                            <span class="block font-bold">Download Resume</span>
-                            <span class="block text-xs text-slate-500 group-hover:text-brand-primary/70">English Version (PDF)</span>
+                            <span class="block font-bold" data-i18n="certs.download">Descargar certificaciones</span>
+                            <span class="block text-xs text-slate-500 group-hover:text-brand-primary/70" data-i18n="certs.downloadNote">Cursos y constancias (PDF)</span>
                         </div>
                     </a>
                 </div>
@@ -239,10 +272,10 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 
                 <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-                    <h2 class="text-brand-primary font-semibold tracking-wider uppercase text-sm mb-2">Mi trabajo</h2>
-                    <h3 class="text-3xl md:text-5xl font-bold text-slate-900 mb-6">Proyectos destacados</h3>
-                    <p class="text-lg text-slate-600">
-                        Una selección de investigaciones, análisis y colaboraciones en temas de Macroeconomía, Política Monetaria, Econometría y Análisis de Datos.
+                    <h2 class="text-brand-primary font-semibold tracking-wider uppercase text-sm mb-2" data-i18n="work.label">Mi trabajo</h2>
+                    <h3 class="text-3xl md:text-5xl font-bold text-slate-900 mb-6" data-i18n="work.title">Proyectos destacados</h3>
+                    <p class="text-lg text-slate-600" data-i18n="work.intro">
+                        Investigaciones en macroeconomía, política monetaria y distribución del ingreso, con aplicación de econometría y análisis de datos.
                     </p>
                 </div>
 
@@ -250,64 +283,64 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     
                     <!-- Proyecto 1: Tesis Overshooting -->
-                    <div class="group relative rounded-2xl overflow-hidden h-[420px] shadow-lg reveal flex flex-col justify-end" style="transition-delay: 100ms;">
+                    <div class="group relative rounded-2xl overflow-hidden min-h-[480px] shadow-lg reveal flex flex-col justify-end" style="transition-delay: 100ms;">
                         <img src="./tesis.jpg" alt="tesis" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-slate-900/20 opacity-90 group-hover:opacity-95 transition-opacity"></div>
                         
-                        <div class="relative z-10 p-8">
+                        <div class="relative z-10 p-8 flex-1 flex flex-col justify-end items-start">
                             <div class="bg-blue-500/20 border border-blue-400/30 w-fit p-2 rounded-lg mb-4 backdrop-blur-sm">
                                 <i class="ph-fill ph-currency-circle-dollar text-2xl text-blue-300"></i>
                             </div>
-                            <h4 class="text-2xl font-bold text-white mb-2 leading-tight group-hover:text-blue-300 transition-colors">
+                            <h4 class="text-2xl font-bold text-white mb-2 leading-tight group-hover:text-blue-300 transition-colors" data-i18n="thesis.title">
                                 Sobrerreacción del Tipo de Cambio en México
                             </h4>
-                            <p class="text-slate-300 text-sm mb-6 line-clamp-3">
-                                Análisis exhaustivo de la dinámica del tipo de cambio bajo un régimen de metas de inflación en México, utilizando la metodología de Capistrán, Chiquiar y Hernández (2017).
+                            <p class="text-slate-300 text-sm leading-relaxed mb-6" data-i18n="thesis.desc">
+                                Tesis de licenciatura dirigida por el Dr. Juan Carlos Moreno Brid. Contrasto la hipótesis de Dornbusch durante el régimen de metas de inflación (2001–2025) con modelos VECM y ARDL, a partir de la metodología de Capistrán, Chiquiar y Hernández (2017).
                             </p>
-                            <a href="#" class="inline-flex items-center text-sm font-semibold text-white bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg backdrop-blur-md transition-colors">
-                                Ver detalles <i class="ph ph-arrow-right ml-2"></i>
-                            </a>
+                            <button type="button" data-dialog="dialog-thesis" class="inline-flex items-center text-sm font-semibold text-white bg-white/10 group-hover:bg-white/20 px-4 py-2 rounded-lg transition-colors after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-4 focus-visible:after:ring-inset focus-visible:after:ring-blue-400">
+                                <span data-i18n="thesis.cta">Ver descargas</span> <i class="ph ph-arrow-right ml-2"></i>
+                            </button>
                         </div>
                     </div>
 
                     <!-- Proyecto 2: Reto Banxico -->
-                    <div class="group relative rounded-2xl overflow-hidden h-[420px] shadow-lg reveal flex flex-col justify-end" style="transition-delay: 100ms;">
+                    <div class="group relative rounded-2xl overflow-hidden min-h-[480px] shadow-lg reveal flex flex-col justify-end" style="transition-delay: 100ms;">
                         <img src="./RB2026.JPG" alt="RB2026" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-slate-900/20 opacity-90 group-hover:opacity-95 transition-opacity"></div>
                         
-                        <div class="relative z-10 p-8">
+                        <div class="relative z-10 p-8 flex-1 flex flex-col justify-end items-start">
                             <div class="bg-blue-500/20 border border-blue-400/30 w-fit p-2 rounded-lg mb-4 backdrop-blur-sm">
                                 <i class="ph-fill ph-bank text-2xl text-blue-300"></i>
                             </div>
-                            <h4 class="text-2xl font-bold text-white mb-2 leading-tight group-hover:text-blue-300 transition-colors">
+                            <h4 class="text-2xl font-bold text-white mb-2 leading-tight group-hover:text-blue-300 transition-colors" data-i18n="reto.title">
                                 Reto Banxico 2026
                             </h4>
-                            <p class="text-slate-300 text-sm mb-6 line-clamp-3">
-                                Resumen del ensayo sobre política monetaria realizado por: Ferrer, F; Flores, V; Gutiérrez, F; Guzmán, D. y Pérez, E. bajo la supervisión de Luis Daniel Torres.
+                            <p class="text-slate-300 text-sm leading-relaxed mb-6" data-i18n="reto.desc">
+                                Equipo semifinalista, asesorado por el Dr. Luis Daniel Torres. Con modelos QPM, SVAR y SARIMA analizamos el entorno inflacionario de México y elaboramos una recomendación de política monetaria.
                             </p>
-                            <a href="#" class="inline-flex items-center text-sm font-semibold text-white bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg backdrop-blur-md transition-colors">
-                                Ver presentación <i class="ph ph-arrow-right ml-2"></i>
-                            </a>
+                            <button type="button" data-dialog="dialog-reto" class="inline-flex items-center text-sm font-semibold text-white bg-white/10 group-hover:bg-white/20 px-4 py-2 rounded-lg transition-colors after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-4 focus-visible:after:ring-inset focus-visible:after:ring-blue-400">
+                                <span data-i18n="reto.cta">Ver presentación</span> <i class="ph ph-arrow-right ml-2"></i>
+                            </button>
                         </div>
                     </div>
 
-                    <!-- Proyecto 3: Libro Economía Monetaria -->
-                    <div class="group relative rounded-2xl overflow-hidden h-[420px] shadow-lg reveal flex flex-col justify-end" style="transition-delay: 200ms;">
+                    <!-- Proyecto 3: Contribución al debate -->
+                    <div class="group relative rounded-2xl overflow-hidden min-h-[480px] shadow-lg reveal flex flex-col justify-end" style="transition-delay: 200ms;">
                         <img src="./paper202610.JPG" alt="paper202610" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-slate-900/20 opacity-90 group-hover:opacity-95 transition-opacity"></div>
                         
-                        <div class="relative z-10 p-8">
+                        <div class="relative z-10 p-8 flex-1 flex flex-col justify-end items-start">
                             <div class="bg-blue-500/20 border border-blue-400/30 w-fit p-2 rounded-lg mb-4 backdrop-blur-sm">
                                 <i class="ph-fill ph-book-open-text text-2xl text-blue-300"></i>
                             </div>
-                            <h4 class="text-2xl font-bold text-white mb-2 leading-tight group-hover:text-blue-300 transition-colors">
+                            <h4 class="text-2xl font-bold text-white mb-2 leading-tight group-hover:text-blue-300 transition-colors" data-i18n="income.title">
                                 Contribución al debate sobre la subestimación del ingreso
                             </h4>
-                            <p class="text-slate-300 text-sm mb-6 line-clamp-3">
-                                Consulta el trabajo que realicé con Fernando Ferrer y Maxime Destinobles, supervisado por Martín Puchet, en el cual exploramos las propuestas para conciliar las cuentas nacionales con la ENIGH.
+                            <p class="text-slate-300 text-sm leading-relaxed mb-6" data-i18n="income.desc">
+                                Artículo en dictamen, en coautoría con Fernando Ferrer, Maxime Destinobles y Martín Puchet. Documentamos las discrepancias entre la ENIGH y las cuentas nacionales al medir el ingreso de los hogares y proponemos formas de conciliarlas.
                             </p>
-                            <a href="#" class="inline-flex items-center text-sm font-semibold text-white bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg backdrop-blur-md transition-colors">
-                                Ver documento <i class="ph ph-arrow-right ml-2"></i>
+                            <a href="./Contribucion_al_debate.pdf" download class="inline-flex items-center text-sm font-semibold text-white bg-white/10 group-hover:bg-white/20 px-4 py-2 rounded-lg transition-colors after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-4 focus-visible:after:ring-inset focus-visible:after:ring-blue-400">
+                                <span data-i18n="income.cta">Descargar documento</span> <i class="ph ph-download-simple ml-2"></i>
                             </a>
                         </div>
                     </div>
@@ -326,9 +359,9 @@
                 
                 <!-- Info de Contacto -->
                 <div class="reveal">
-                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Contáctame</h2>
-                    <p class="text-slate-400 text-lg leading-relaxed mb-10 max-w-md">
-                        Si tienes dudas, o te interesa alguna de mis líneas de trabajo, no dudes en escribirme
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6" data-i18n="contact.title">Contáctame</h2>
+                    <p class="text-slate-400 text-lg leading-relaxed mb-10 max-w-md" data-i18n="contact.intro">
+                        Si tienes dudas o te interesa alguna de mis líneas de trabajo, no dudes en escribirme.
                     </p>
                     
                     <div class="space-y-6">
@@ -337,7 +370,7 @@
                                 <i class="ph ph-envelope-simple text-2xl"></i>
                             </div>
                             <div>
-                                <p class="text-sm text-slate-500 mb-0.5">Correo Electrónico</p>
+                                <p class="text-sm text-slate-500 mb-0.5" data-i18n="contact.email">Correo electrónico</p>
                                 <a href="mailto:laloflogar3@gmail.com" class="text-lg text-white hover:text-blue-400 transition-colors">laloflogar3@gmail.com</a>
                             </div>
                         </div>
@@ -347,8 +380,8 @@
                                 <i class="ph ph-map-pin text-2xl"></i>
                             </div>
                             <div>
-                                <p class="text-sm text-slate-500 mb-0.5">Ubicación</p>
-                                <p class="text-lg text-white">Ciudad de México, México</p>
+                                <p class="text-sm text-slate-500 mb-0.5" data-i18n="contact.location">Ubicación</p>
+                                <p class="text-lg text-white" data-i18n="contact.city">Ciudad de México, México</p>
                             </div>
                         </div>
                     </div>
@@ -358,27 +391,27 @@
                 <div class="bg-slate-800/50 border border-slate-700/50 p-8 md:p-10 rounded-2xl reveal shadow-2xl backdrop-blur-sm">
                     <form id="contactForm" class="space-y-6">
                         <div>
-                            <label for="nombre" class="block text-sm font-medium text-slate-300 mb-2">Nombre completo *</label>
-                            <input type="text" id="nombre" name="nombre" class="form-input" required placeholder="Nombre y apellido">
+                            <label for="nombre" class="block text-sm font-medium text-slate-300 mb-2" data-i18n="form.name">Nombre completo *</label>
+                            <input type="text" id="nombre" name="nombre" class="form-input" required placeholder="Nombre y apellido" data-i18n-attr="placeholder:form.namePh">
                         </div>
 
                         <div>
-                            <label for="email" class="block text-sm font-medium text-slate-300 mb-2">Email *</label>
-                            <input type="email" id="email" name="email" class="form-input" required placeholder="Dirección de correo">
+                            <label for="email" class="block text-sm font-medium text-slate-300 mb-2" data-i18n="form.email">Email *</label>
+                            <input type="email" id="email" name="email" class="form-input" required placeholder="Dirección de correo" data-i18n-attr="placeholder:form.emailPh">
                         </div>
 
                         <div>
-                            <label for="mensaje" class="block text-sm font-medium text-slate-300 mb-2">Mensaje *</label>
-                            <textarea id="mensaje" name="mensaje" rows="4" class="form-input resize-none" required placeholder="¿En qué puedo ayudarte?"></textarea>
+                            <label for="mensaje" class="block text-sm font-medium text-slate-300 mb-2" data-i18n="form.message">Mensaje *</label>
+                            <textarea id="mensaje" name="mensaje" rows="4" class="form-input resize-none" required placeholder="¿En qué puedo ayudarte?" data-i18n-attr="placeholder:form.messagePh"></textarea>
                         </div>
 
                         <button type="submit" id="submitBtn" class="w-full bg-brand-primary text-white font-medium py-3.5 rounded-lg shadow-lg hover:bg-blue-600 transition-colors flex justify-center items-center gap-2">
-                            <span>Enviar Mensaje</span>
+                            <span data-i18n="form.send">Enviar mensaje</span>
                             <i class="ph ph-paper-plane-right"></i>
                         </button>
                         
                         <!-- Mensaje de éxito oculto por defecto -->
-                        <div id="successMsg" class="hidden mt-4 p-4 bg-green-500/10 border border-green-500/20 rounded-lg text-green-400 text-sm text-center">
+                        <div id="successMsg" class="hidden mt-4 p-4 bg-green-500/10 border border-green-500/20 rounded-lg text-green-400 text-sm text-center" data-i18n="form.success">
                             ¡Gracias por tu mensaje! Me pondré en contacto contigo pronto.
                         </div>
                     </form>
@@ -401,7 +434,164 @@
         </div>
     </footer>
 
+    <!-- Ventanas de descarga de los proyectos -->
+    <dialog id="dialog-thesis" class="project-dialog" aria-labelledby="dialog-thesis-title">
+        <div class="p-6 sm:p-8">
+            <div class="flex items-start justify-between gap-4 mb-4">
+                <h2 id="dialog-thesis-title" class="text-2xl font-bold text-slate-900 leading-tight" data-i18n="thesis.title">Sobrerreacción del Tipo de Cambio en México</h2>
+                <button type="button" data-close-dialog aria-label="Cerrar" data-i18n-attr="aria-label:dialog.close" class="-mt-1 -mr-2 p-2 text-slate-500 hover:text-slate-900 transition-colors">
+                    <i class="ph ph-x text-2xl"></i>
+                </button>
+            </div>
+            <p class="text-slate-600 leading-relaxed mb-6" data-i18n="thesis.dialog">Presentación de los avances de mi tesis en el coloquio. Elige el formato que quieras descargar.</p>
+            <div class="space-y-3">
+                <a href="./Presentacion_coloquio.pdf" download class="flex items-center gap-4 p-4 rounded-xl border-2 border-slate-200 hover:border-brand-primary text-slate-700 hover:text-brand-primary transition-colors">
+                    <i class="ph ph-file-pdf text-3xl text-red-600"></i>
+                    <span class="flex-1">
+                        <span class="block font-bold" data-i18n="thesis.pdf">Descargar en PDF</span>
+                        <span class="block text-xs text-slate-500">PDF, 2.0 MB</span>
+                    </span>
+                    <i class="ph ph-download-simple text-2xl"></i>
+                </a>
+                <a href="./Presentacion_coloquio.pptx" download class="flex items-center gap-4 p-4 rounded-xl border-2 border-slate-200 hover:border-brand-primary text-slate-700 hover:text-brand-primary transition-colors">
+                    <i class="ph ph-file-ppt text-3xl text-orange-600"></i>
+                    <span class="flex-1">
+                        <span class="block font-bold" data-i18n="thesis.pptx">Descargar en PowerPoint</span>
+                        <span class="block text-xs text-slate-500">PPTX, 2.2 MB</span>
+                    </span>
+                    <i class="ph ph-download-simple text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="dialog-reto" class="project-dialog" aria-labelledby="dialog-reto-title">
+        <div class="p-6 sm:p-8">
+            <div class="flex items-start justify-between gap-4 mb-4">
+                <h2 id="dialog-reto-title" class="text-2xl font-bold text-slate-900 leading-tight" data-i18n="reto.title">Reto Banxico 2026</h2>
+                <button type="button" data-close-dialog aria-label="Cerrar" data-i18n-attr="aria-label:dialog.close" class="-mt-1 -mr-2 p-2 text-slate-500 hover:text-slate-900 transition-colors">
+                    <i class="ph ph-x text-2xl"></i>
+                </button>
+            </div>
+            <p class="text-slate-600 leading-relaxed mb-6" data-i18n="reto.dialog">Presentación realizada a miembros de la Secretaría de Hacienda y Crédito Público del trabajo realizado para el Reto Banxico 2026. Autores: Ferrer Figueroa Fernando Daniel, Flores García Victor Eduardo, Gutiérrez Martínez Maria Fernanda, Guzman Badojoza Derek Daniel, Pérez Piña Evelyn Shaiel.</p>
+            <div class="space-y-3">
+                <a href="./Presentacion_RB.pdf" download class="flex items-center gap-4 p-4 rounded-xl border-2 border-slate-200 hover:border-brand-primary text-slate-700 hover:text-brand-primary transition-colors">
+                    <i class="ph ph-file-pdf text-3xl text-red-600"></i>
+                    <span class="flex-1">
+                        <span class="block font-bold" data-i18n="reto.pdf">Descargar presentación</span>
+                        <span class="block text-xs text-slate-500">PDF, 4.0 MB</span>
+                    </span>
+                    <i class="ph ph-download-simple text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </dialog>
+
     <script>
+        // 0. Idioma. El español vive en el HTML; aquí están las traducciones al inglés.
+        //    Para editar un texto: cambia el español en el HTML y el inglés en esta lista.
+        const EN = {
+            'page.title': 'Victor Flores | Portfolio',
+            'nav.home': 'Home',
+            'nav.about': 'About me',
+            'nav.portfolio': 'Portfolio',
+            'nav.contact': 'Contact',
+            'nav.menu': 'Open menu',
+            'hero.badge': 'Profile and portfolio',
+            'hero.intro': 'Here you will find my professional profile and some of my research projects on exchange rates, monetary policy, inflation and income distribution, with papers and presentations available to download.',
+            'hero.portfolio': 'View portfolio',
+            'hero.contact': 'Get in touch',
+            'about.label': 'About me',
+            'about.title': 'Economist from UNAM',
+            'about.p1': 'I ranked first in my cohort in the B.A. in Economics at the National Autonomous University of Mexico (UNAM), with a GPA of 9.94/10, and spent an exchange semester at Freie Universität Berlin. I am currently an intern at the General Directorate of Economic Research of Banco de México and a research assistant at SECIHTI, Mexico’s science ministry.',
+            'about.p2': 'I have two years of experience compiling, reconciling and managing economic and financial data. I apply VECM, ARDL, SVAR and QPM models to questions on monetary policy, exchange rate dynamics and inflation forecasting, working mainly in R, Python and MATLAB.',
+            'about.languages': 'Languages',
+            'about.languagesText': 'Spanish (native), English (fluent), German (advanced, B2 coursework) and French (basic)',
+            'about.certs': 'Certifications',
+            'about.certsText': 'Monetary policy (IMF), DSGE, VAR and SVAR models, R, and Python with SQL',
+            'cv.title': 'Resume',
+            'cv.intro': 'Download my resume for details on my education, experience and technical skills, or browse the certificates from my courses.',
+            'cv.file': './CV_EN.pdf',
+            'cv.download': 'Download resume',
+            'cv.downloadNote': 'English version (PDF)',
+            'certs.download': 'Download certifications',
+            'certs.downloadNote': 'Courses and certificates (PDF)',
+            'work.label': 'My work',
+            'work.title': 'Featured projects',
+            'work.intro': 'Research in macroeconomics, monetary policy and income distribution, applying econometrics and data analysis.',
+            'thesis.title': 'Exchange Rate Overshooting in Mexico',
+            'thesis.desc': 'B.A. thesis advised by Dr. Juan Carlos Moreno Brid. I test Dornbusch’s hypothesis under the inflation targeting regime (2001–2025) with VECM and ARDL models, building on the methodology of Capistrán, Chiquiar and Hernández (2017).',
+            'thesis.cta': 'View downloads',
+            'thesis.dialog': 'Colloquium presentation on the progress of my thesis (in Spanish). Choose the format you want to download.',
+            'thesis.pdf': 'Download as PDF',
+            'thesis.pptx': 'Download as PowerPoint',
+            'reto.title': 'Banxico Challenge 2026',
+            'reto.desc': 'Semifinalist team, advised by Dr. Luis Daniel Torres. Using QPM, SVAR and SARIMA models, we analyzed Mexico’s inflation outlook and developed a monetary policy recommendation.',
+            'reto.cta': 'View presentation',
+            'reto.dialog': 'Presentation given to members of Mexico’s Ministry of Finance and Public Credit (SHCP) on the work carried out for the Banxico Challenge (Reto Banxico) 2026. Authors: Ferrer Figueroa Fernando Daniel, Flores García Victor Eduardo, Gutiérrez Martínez Maria Fernanda, Guzman Badojoza Derek Daniel, Pérez Piña Evelyn Shaiel.',
+            'reto.pdf': 'Download presentation (in Spanish)',
+            'income.title': 'Contribution to the Debate on Income Underestimation',
+            'income.desc': 'Article under review, co-authored with Fernando Ferrer, Maxime Destinobles and Martín Puchet. We document the discrepancies between Mexico’s household survey (ENIGH) and national accounts in measuring household income, and propose ways to reconcile them.',
+            'income.cta': 'Download paper (in Spanish)',
+            'dialog.close': 'Close',
+            'contact.title': 'Contact me',
+            'contact.intro': 'If you have any questions or are interested in my work, feel free to write to me.',
+            'contact.email': 'Email',
+            'contact.location': 'Location',
+            'contact.city': 'Mexico City, Mexico',
+            'form.name': 'Full name *',
+            'form.email': 'Email *',
+            'form.message': 'Message *',
+            'form.namePh': 'First and last name',
+            'form.emailPh': 'Email address',
+            'form.messagePh': 'How can I help you?',
+            'form.send': 'Send message',
+            'form.sending': 'Sending...',
+            'form.success': 'Thank you for your message! I will get back to you soon.'
+        };
+        const ES = { 'page.title': document.title, 'form.sending': 'Enviando...' };
+
+        const i18nText = document.querySelectorAll('[data-i18n]');
+        const i18nAttr = document.querySelectorAll('[data-i18n-attr]');
+        i18nText.forEach(el => { ES[el.dataset.i18n] = el.textContent.trim(); });
+        i18nAttr.forEach(el => {
+            const [attr, key] = el.dataset.i18nAttr.split(':');
+            ES[key] = el.getAttribute(attr);
+        });
+
+        let lang = 'es';
+        const t = key => (lang === 'en' ? EN : ES)[key];
+        const langToggle = document.getElementById('lang-toggle');
+        const langToggleLabel = document.getElementById('lang-toggle-label');
+
+        function setLanguage(next) {
+            lang = next;
+            document.documentElement.lang = lang;
+            document.title = t('page.title');
+            i18nText.forEach(el => { el.textContent = t(el.dataset.i18n); });
+            i18nAttr.forEach(el => {
+                const [attr, key] = el.dataset.i18nAttr.split(':');
+                el.setAttribute(attr, t(key));
+            });
+            langToggleLabel.textContent = lang === 'en' ? 'Español' : 'English';
+            langToggle.setAttribute('aria-label', lang === 'en' ? 'Cambiar a español' : 'Switch to English');
+        }
+
+        // El enlace con ?lang=en abre la página directamente en inglés; si no, se recuerda la última elección.
+        function savedLanguage() {
+            try { return localStorage.getItem('lang'); } catch { return null; }
+        }
+        const requested = new URLSearchParams(location.search).get('lang') || savedLanguage();
+        if (requested === 'en') setLanguage('en');
+
+        langToggle.addEventListener('click', () => {
+            setLanguage(lang === 'en' ? 'es' : 'en');
+            try { localStorage.setItem('lang', lang); } catch { /* sin almacenamiento */ }
+            const url = new URL(location.href);
+            url.searchParams.set('lang', lang);
+            history.replaceState(null, '', url);
+        });
+
         // 1. Lógica del Menú Móvil
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -457,7 +647,7 @@
             
             // Cambiar estado del botón
             const originalContent = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<i class="ph ph-spinner animate-spin text-xl"></i> Enviando...';
+            submitBtn.innerHTML = '<i class="ph ph-spinner animate-spin text-xl"></i> ' + t('form.sending');
             submitBtn.disabled = true;
             submitBtn.classList.add('opacity-75');
 
@@ -481,6 +671,173 @@
 
             }, 1500); // 1.5 segundos de simulación
         });
+
+        // 5. Ventanas de descarga de los proyectos
+        document.querySelectorAll('[data-dialog]').forEach(btn => {
+            btn.addEventListener('click', () => document.getElementById(btn.dataset.dialog).showModal());
+        });
+        document.querySelectorAll('.project-dialog').forEach(dialog => {
+            dialog.addEventListener('click', (e) => {
+                // El clic sobre el fondo oscuro llega al propio <dialog>
+                if (e.target === dialog || e.target.closest('[data-close-dialog]')) dialog.close();
+            });
+        });
+
+        // 6. Divisas animadas en el fondo del inicio
+        (() => {
+            const hero = document.getElementById('inicio');
+            const heroText = document.getElementById('hero-text');
+            const canvas = document.getElementById('currency-canvas');
+            const ctx = canvas.getContext('2d');
+            const SYMBOLS = ['$', '€', '£', '¥', '₩', '₹', '₽', '₺', '₫', '₱', '₪', '₦', '฿', '₴', '₡', '₲', '₵', '₸', 'R$', 'CHF', 'kr', 'zł', 'Kč', 'Ft', 'S/'];
+            const COLORS = ['147, 197, 253', '96, 165, 250', '226, 232, 240', '252, 211, 77'];
+            const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const FADE = 1.5; // segundos que tarda una divisa en aparecer o desaparecer
+
+            let width = 0, height = 0, textBox = null;
+            let coins = [], waves = [], deck = [];
+            let frame = null, last = 0;
+
+            const rand = (min, max) => min + Math.random() * (max - min);
+
+            // Reparte los símbolos como una baraja para que siempre haya variedad en pantalla
+            function nextSymbol() {
+                if (!deck.length) deck = [...SYMBOLS].sort(() => Math.random() - 0.5);
+                return deck.pop();
+            }
+
+            function newCoin(started) {
+                const depth = Math.random(); // 0 = lejos (pequeña y tenue), 1 = cerca
+                const angle = rand(0, Math.PI * 2);
+                const speed = calm ? 0 : 10 + depth * 22;
+                const life = rand(12, 26);
+                return {
+                    symbol: nextSymbol(),
+                    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+                    x: rand(0, width), y: rand(0, height),
+                    driftX: Math.cos(angle) * speed, driftY: Math.sin(angle) * speed,
+                    kickX: 0, kickY: 0,
+                    size: (18 + depth * 40) * (width < 640 ? 0.75 : 1),
+                    alpha: 0.25 + depth * 0.4,
+                    tilt: rand(-0.35, 0.35), spin: 0,
+                    phase: rand(0, Math.PI * 2),
+                    glow: 0,
+                    life, age: started ? rand(FADE, life - FADE) : 0
+                };
+            }
+
+            function resize() {
+                const box = canvas.getBoundingClientRect();
+                const ratio = Math.min(window.devicePixelRatio || 1, 2);
+                const oldW = width, oldH = height;
+                width = hero.clientWidth;
+                height = hero.clientHeight;
+                canvas.width = Math.round(width * ratio);
+                canvas.height = Math.round(height * ratio);
+                ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                const text = heroText.getBoundingClientRect();
+                textBox = { left: text.left - box.left, right: text.right - box.left, top: text.top - box.top, bottom: text.bottom - box.top };
+
+                coins.forEach(c => { c.x *= width / oldW; c.y *= height / oldH; });
+                const count = Math.max(24, Math.min(60, Math.round(width * height / 19000)));
+                while (coins.length < count) coins.push(newCoin(true));
+                coins.length = count;
+            }
+
+            // Un clic empuja las divisas hacia afuera: más fuerte cuanto más cerca estén
+            function push(x, y) {
+                const reach = Math.max(280, Math.min(width, height) * 0.7);
+                coins.forEach(c => {
+                    const dx = c.x - x, dy = c.y - y;
+                    const dist = Math.hypot(dx, dy) || 1;
+                    if (dist > reach) return;
+                    const force = (1 - dist / reach) ** 1.3;
+                    c.kickX += dx / dist * force * 900;
+                    c.kickY += dy / dist * force * 900;
+                    c.spin += (Math.random() < 0.5 ? -1 : 1) * force * 14;
+                    c.glow = Math.max(c.glow, force);
+                });
+                waves.push({ x, y, age: 0, reach });
+            }
+
+            function step(dt) {
+                const friction = Math.exp(-2.2 * dt);
+                coins.forEach((c, i) => {
+                    if (!calm) c.age += dt;
+                    if (c.age >= c.life) { coins[i] = newCoin(false); return; }
+                    c.phase += dt;
+                    c.x += (c.driftX + c.kickX) * dt;
+                    c.y += (c.driftY + c.kickY + (calm ? 0 : Math.sin(c.phase) * 8)) * dt;
+                    c.kickX *= friction;
+                    c.kickY *= friction;
+                    c.tilt += c.spin * dt;
+                    c.spin *= friction;
+                    c.glow *= Math.exp(-1.4 * dt);
+
+                    // Lo que sale por un lado vuelve a entrar por el otro
+                    const m = c.size;
+                    if (c.x < -m) c.x = width + m; else if (c.x > width + m) c.x = -m;
+                    if (c.y < -m) c.y = height + m; else if (c.y > height + m) c.y = -m;
+                });
+                waves.forEach(w => { w.age += dt; });
+                waves = waves.filter(w => w.age < 0.9);
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                coins.forEach(c => {
+                    const fade = Math.max(0, Math.min(1, c.age / FADE, (c.life - c.age) / FADE));
+                    // Detrás del texto se atenúan para no estorbar la lectura
+                    const behindText = c.x > textBox.left && c.x < textBox.right && c.y > textBox.top && c.y < textBox.bottom;
+                    c.dim = (c.dim ?? 1) + ((behindText ? 0.3 : 1) - (c.dim ?? 1)) * 0.08;
+                    ctx.save();
+                    ctx.translate(c.x, c.y);
+                    ctx.rotate(c.tilt + (calm ? 0 : Math.sin(c.phase * 0.6) * 0.12));
+                    ctx.font = `600 ${c.size * (1 + c.glow * 0.35)}px Inter, "Segoe UI", system-ui, sans-serif`;
+                    ctx.fillStyle = `rgba(${c.color}, ${Math.min(1, c.alpha + c.glow * 0.5) * fade * c.dim})`;
+                    ctx.fillText(c.symbol, 0, 0);
+                    ctx.restore();
+                });
+                waves.forEach(w => {
+                    const p = w.age / 0.9;
+                    ctx.beginPath();
+                    ctx.arc(w.x, w.y, w.reach * (1 - (1 - p) ** 3), 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(147, 197, 253, ${0.35 * (1 - p)})`;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                });
+            }
+
+            function loop(now) {
+                step(Math.min((now - last) / 1000, 0.05));
+                last = now;
+                draw();
+                frame = requestAnimationFrame(loop);
+            }
+
+            resize();
+            new ResizeObserver(resize).observe(hero);
+            new ResizeObserver(resize).observe(heroText);
+
+            hero.addEventListener('click', (e) => {
+                const box = canvas.getBoundingClientRect();
+                push(e.clientX - box.left, e.clientY - box.top);
+            });
+
+            // Solo se anima mientras el inicio está en pantalla
+            new IntersectionObserver(([entry]) => {
+                if (entry.isIntersecting && frame === null) {
+                    last = performance.now();
+                    frame = requestAnimationFrame(loop);
+                } else if (!entry.isIntersecting && frame !== null) {
+                    cancelAnimationFrame(frame);
+                    frame = null;
+                }
+            }).observe(hero);
+        })();
     </script>
 </body>
 </html>
